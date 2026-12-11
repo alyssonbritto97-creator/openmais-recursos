@@ -1,39 +1,34 @@
-﻿# Open Mais Recursos
+# RecursoMax
 
-Ferramenta open source de diagnostico de recursos do Windows, sob demanda, sem dependencias externas ou API de IA.
+Utilitário de diagnóstico e gerenciamento de recursos do Windows. Executado sob demanda, sem serviço residente ou dependências externas.
 
-## Versao 0.1
-- RAM, processos e amostragem de CPU.
-- Servicos, inicializacao e tarefas agendadas.
-- GPU e memoria quando os contadores do Windows estiverem disponiveis.
-- Relatorio JSON local; encerra automaticamente.
-- Somente leitura: nao altera configuracoes ou encerra processos.
+## Recursos
+- RAM disponível e ocupada, consumo por processo e amostragem de CPU.
+- Serviços, inicialização, tarefas agendadas, GPU e memória compartilhada.
+- Encerramento opcional de aplicativos auxiliares selecionados.
+- Seleção de perfis de energia existentes e restauração do perfil anterior.
+- Relatórios JSON locais de diagnóstico e comparação antes/depois.
 
-## Executar
+## Uso
 
-    powershell.exe -NoProfile -File .\OpenMais-Recursos.ps1
+Diagnóstico (somente leitura):
 
-Revise o codigo e respeite a politica local de execucao. Nao desative protecoes do sistema.
-Nao publique os relatorios locais: podem conter nomes de processos e tarefas privadas.
-Totais por processo podem incluir memoria compartilhada; atividade de CPU baixa nao comprova ociosidade.
+    powershell.exe -NoProfile -File .\RecursoMax.ps1
 
-## Roadmap
-Otimizacao opcional e reversivel, perfis de energia, comparacao antes/depois e protecao de tarefas ativas. Ainda nao implementados.
+Prévia da otimização:
 
-Licenca MIT.
+    powershell.exe -NoProfile -File .\RecursoMax.ps1 -Mode Plan
 
-## Version 0.2: optional optimization
+Encerrar widgets, notícias e Vincular ao Celular, se estiverem em execução:
 
-Preview only (default; no changes):
+    powershell.exe -NoProfile -File .\RecursoMax.ps1 -Mode Optimize -CloseOptionalApps
 
-    powershell.exe -NoProfile -File .\OpenMais-Otimizar.ps1
+Use `powercfg /list` para consultar os perfis disponíveis. Acrescente `-PowerPlanGuid GUID` ao modo Optimize para selecionar um perfil existente. Para restaurar o perfil anterior, use `-Mode RestorePower -PowerPlanGuid GUID` com o GUID registrado no relatório.
 
-Close optional UI apps in the current session (Widgets, Start feed, Phone Link):
+## Limites
 
-    powershell.exe -NoProfile -File .\OpenMais-Otimizar.ps1 -Mode Optimize -CloseOptionalApps
+Processos opcionais podem voltar a iniciar pelo Windows. A ferramenta não encerra navegadores, agentes, serviços de segurança ou conexões remotas. Consumo baixo de CPU não comprova ociosidade. A soma da memória residente dos processos pode contar páginas compartilhadas mais de uma vez. Os contadores de GPU dependem do driver. O modo de alto desempenho pode elevar consumo e temperatura. Não há overclock nem limpeza forçada de memória.
 
-These optional processes are terminated, so do not use this mode if you are using those apps. Windows can restart them. No browser, AI agent, remote connection, antivirus or system service is terminated.
+Os relatórios são locais e podem conter nomes de processos e tarefas privados; revise antes de compartilhar. Os nomes dos scripts anteriores foram mantidos por compatibilidade.
 
-Use `powercfg /list` to find a power plan GUID. Add `-PowerPlanGuid GUID` to Optimize to activate an existing plan. To restore, use `-Mode RestorePower -PowerPlanGuid GUID`, with the original GUID saved from the report. Higher performance can increase power consumption and heat. No overclock or RAM purge is performed.
-
-The local JSON report includes before/after memory and verified actions. A single memory sample is not proof of lasting improvement. The tool exits after completion; no background service is installed. GPU monitoring remains in the audit script. Do not upload private reports.
+Licença MIT.
